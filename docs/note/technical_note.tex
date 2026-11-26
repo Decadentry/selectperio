@@ -7,7 +7,7 @@
 \title{\textbf{selectperio}: an open implementation and external check\\of a selective questionnaire-based labeller\\for severe versus no periodontitis\\[4pt]\large Technical note, version 1.0.0}
 \author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
 \date{26 November 2026}
-\begin{document}
+\begin{document}\sloppy
 \maketitle
 \begin{abstract}
 \noindent Stamatelou et al.\ proposed a two-stage selective machine-learning pipeline that labels people as
@@ -53,7 +53,7 @@ with explicit targets for error rate and for the share of moderate (MP) cases la
 pytest tests cover input validation, CPITN and probing-depth categories, nSLD detection, interval
 derivation, metric definitions, tie handling, NHANES recoding and CLI error paths; GitHub Actions runs them
 on Python 3.10--3.12. \texttt{python scripts/download\_nhanes.py \&\& python experiments/run\_nhanes.py}
-regenerates every number and figure in this note in a few minutes on two CPU cores.
+\\regenerates every number and figure in this note in a few minutes on two CPU cores.
 
 \textbf{Data.} NHANES 2009--2010, 2011--2012 and 2013--2014~\cite{nhanes}: adults 30+ with a complete
 periodontal exam and all eight items (OHQ835--OHQ875), age and sex. The reference is a CPITN-like proxy
@@ -115,7 +115,7 @@ index-tooth scoring or attachment loss~\cite{tonetti2018}; SP prevalence fell be
 
 \section*{Availability}
 Code (MIT), results and figures: \url{https://github.com/Decadentry/selectperio}; archived on Zenodo
-(software DOI on the repository page). NHANES files are downloaded by script and not redistributed.
+(version 1.0.0: \href{https://doi.org/10.5281/zenodo.24569302}{10.5281/zenodo.24569302}; all versions: \href{https://doi.org/10.5281/zenodo.24569301}{10.5281/zenodo.24569301}). NHANES files are downloaded by script and not redistributed.
 Not a medical device; research and education use only. The original authors were not involved and do
 not endorse this work.
 

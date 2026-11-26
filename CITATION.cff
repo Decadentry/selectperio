@@ -4,6 +4,14 @@ title: "selectperio: open implementation and external check of a selective quest
 version: 1.0.0
 date-released: 2026-11-26
 license: MIT
+doi: "10.5281/zenodo.24569301"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24569301"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24569302"
+    description: "Version 1.0.0"
 repository-code: "https://github.com/Decadentry/selectperio"
 authors:
   - family-names: "Boustani Hezarani"

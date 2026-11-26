@@ -1,7 +1,7 @@
 # selectperio
 
 [![tests](https://github.com/Decadentry/selectperio/actions/workflows/tests.yml/badge.svg)](https://github.com/Decadentry/selectperio/actions/workflows/tests.yml)
-[![DOI](https://img.shields.io/badge/DOI-pending-lightgrey.svg)](https://zenodo.org/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24569301.svg)](https://doi.org/10.5281/zenodo.24569301)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10-3.12](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](pyproject.toml)
 
@@ -159,7 +159,8 @@ Please cite the original paper and this software (see [`CITATION.cff`](CITATION.
 
 - Stamatelou E, Nijland N, Su N, Loos BG, Angelakis A. A selective machine learning algorithm for severe
   periodontitis labeling from questionnaire data. *Sci Rep.* 2026;16:13422. doi:10.1038/s41598-026-43934-6
-- Boustani Hezarani H. selectperio (v1.0.0). Decadentry; 2026. DOI pending.
+- Boustani Hezarani H. selectperio (v1.0.0). Decadentry; 2026. doi:[10.5281/zenodo.24569302](https://doi.org/10.5281/zenodo.24569302)
+  (all versions: [10.5281/zenodo.24569301](https://doi.org/10.5281/zenodo.24569301))
 
 NHANES data: Centers for Disease Control and Prevention, National Center for Health Statistics.
 National Health and Nutrition Examination Survey data, 2009-2014. Public domain.

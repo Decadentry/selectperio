@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- README, CITATION.cff and technical note: Zenodo DOIs added.
+
 ## 1.0.0 - 2026-11-26
 - First public release: selective NP/SP labeller re-implemented from Stamatelou et al. (Sci Rep 2026),
   CLI (`label`, `demo`, `nhanes-build`), training-only interval derivation, consistency gate.
