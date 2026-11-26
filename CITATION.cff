@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the original paper below."
+title: "selectperio: open implementation and external check of a selective questionnaire-based severe periodontitis labeller"
+version: 1.0.0
+date-released: 2026-11-26
+license: MIT
+repository-code: "https://github.com/Decadentry/selectperio"
+authors:
+  - family-names: "Boustani Hezarani"
+    given-names: "Hossein"
+    orcid: "https://orcid.org/0009-0007-8481-0498"
+    affiliation: "Decadentry"
+keywords:
+  - periodontitis
+  - self-reported oral health
+  - selective classification
+  - NHANES
+  - dental AI
+references:
+  - type: article
+    title: "A selective machine learning algorithm for severe periodontitis labeling from questionnaire data"
+    authors:
+      - family-names: "Stamatelou"
+        given-names: "E"
+      - family-names: "Nijland"
+        given-names: "N"
+      - family-names: "Su"
+        given-names: "N"
+      - family-names: "Loos"
+        given-names: "B G"
+      - family-names: "Angelakis"
+        given-names: "A"
+    journal: "Scientific Reports"
+    volume: 16
+    start: 13422
+    year: 2026
+    doi: "10.1038/s41598-026-43934-6"

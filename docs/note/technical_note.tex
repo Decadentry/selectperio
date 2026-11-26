@@ -1,0 +1,133 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+\setlength{\parskip}{3pt}
+\title{\textbf{selectperio}: an open implementation and external check\\of a selective questionnaire-based labeller\\for severe versus no periodontitis\\[4pt]\large Technical note, version 1.0.0}
+\author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
+\date{26 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Stamatelou et al.\ proposed a two-stage selective machine-learning pipeline that labels people as
+severe periodontitis (SP) or no periodontitis (NP) from eight self-reported oral health (SROH) questions,
+age and sex, and abstains otherwise, to support case-control selection in cohorts without periodontal
+exams~\cite{stamatelou2026}. We release \texttt{selectperio}, an independent, tested Python
+implementation of that pipeline, and run the external check its authors call for on public NHANES
+2009--2014 data (n = 10{,}336; temporal hold-out 2013--2014, n = 3{,}531) with a CPITN-like reference
+from full-mouth probing depth. With the published rules and thresholds, 158 hold-out people received a
+label and 10.8\% of labels were correct (95\% CI 6.8--16.6\%). The (q1, q3) answer rules did not hold in
+NHANES, and removing non-similar label duplicates discarded 87\% of training rows (89\% of development rows). When thresholds were
+re-derived on training data only, about 97\% of labels were correct (272 labels, coverage 0.108), but
+almost all were NP; no configuration produced reliable SP labels. Research and education use only.
+\end{abstract}
+
+\section{Background}
+Periodontitis is common and linked to systemic disease, but large cohorts often hold only self-reported
+oral health questions. The CDC/AAP eight-item questionnaire was developed for surveillance~\cite{eke2013},
+and screening models built on it have been studied in medical settings~\cite{nijland2024}.
+Stamatelou et al.\ took a different aim: label only the unambiguous extremes of the CPITN
+scale~\cite{ainamo1982}, accepting very low coverage, in the spirit of the reject option~\cite{chow1970}.
+Their pipeline reached complete separation on 12 retained cases (4.31\% of the NP/SP pool) in Dutch
+data, and the authors stress that rules and thresholds must be re-derived and validated in other
+populations, with a sensitivity analysis of the duplicate-removal step~\cite{stamatelou2026}. Their code
+and data are not public.
+
+\section{Methods}
+\textbf{Implementation.} \texttt{selectperio} follows the published description: q1 is recoded to 1
+when gum treatment (q3) is reported; q2 is kept ordinal plus a ``poor'' indicator; rows whose
+(q1adj, q3--q8, sex) pattern occurs with more than one of NP/MP/SP are removed from training data
+(nSLDs); Separator-A, a CatBoost model~\cite{catboost} (13 iterations, learning rate 0.70, depth 5),
+is fitted on NP versus SP; training rows with Separator-A confidence $\geq 0.85$ that match the rules
+(q1=0,q3=0$\to$NP; q1=1,q3=1$\to$SP; q1=0,q3=1$\to$SP) train Separator-Z; a label is given when
+Separator-Z confidence lies in $[0.80, 0.94]$. Open choices were fixed as follows: confidence =
+$\max(p, 1-p)$; out-of-fold Separator-A probabilities choose Separator-Z's rows; because the rules use
+the reference label, new people pass a label-free consistency gate (Separator-Z must agree with the
+label implied by their own q1/q3 answers). Optionally, the interval is derived on training data only
+with explicit targets for error rate and for the share of moderate (MP) cases labelled.
+
+\textbf{Software.} \texttt{pip install "selectperio[catboost]"} from the repository gives a library
+(\texttt{SelectiveLabeler.fit/predict}) and a command-line tool (\texttt{selectperio label}, \texttt{demo},
+\texttt{nhanes-build}); dependencies are NumPy, pandas and scikit-learn, with CatBoost optional. Forty-eight
+pytest tests cover input validation, CPITN and probing-depth categories, nSLD detection, interval
+derivation, metric definitions, tie handling, NHANES recoding and CLI error paths; GitHub Actions runs them
+on Python 3.10--3.12. \texttt{python scripts/download\_nhanes.py \&\& python experiments/run\_nhanes.py}
+regenerates every number and figure in this note in a few minutes on two CPU cores.
+
+\textbf{Data.} NHANES 2009--2010, 2011--2012 and 2013--2014~\cite{nhanes}: adults 30+ with a complete
+periodontal exam and all eight items (OHQ835--OHQ875), age and sex. The reference is a CPITN-like proxy
+from the deepest probing depth over six sites on up to 28 teeth: $<4$\,mm NP, 4--5\,mm MP, $\geq 6$\,mm SP.
+Per cycle, 4{,}086, 3{,}685 and 3{,}982 adults had a complete exam; after excluding people with no assessable pocket (mostly edentulous) and incomplete answers, 3{,}569, 3{,}236 and 3{,}531 remained. Development data (2009--2012, n = 6{,}805) were split 83/17 into training and internal test sets;
+2013--2014 (n = 3{,}531) was a temporal hold-out never used for fitting or thresholds.
+
+\textbf{Comparisons.} Paper settings; nSLD removal off or in a ``minority'' variant; rules and gate
+off; intervals re-derived with a zero-error target or with 5\% error and 10\% MP-leak targets; and a
+baseline single CatBoost model with a confidence threshold fixed on out-of-fold training error (5\%).
+We report coverage, accuracy among labelled cases with Wilson 95\% intervals, positive predictive value
+for SP, and MP leak. Twenty repeated development splits assess variability. Reporting follows
+TRIPOD+AI where applicable~\cite{tripodai}.
+
+\section{Results}
+The answer rules did not hold: among NP/SP people, the SP share was 0.18 for (q1=0, q3=1) and 0.34 for
+(q1=1, q3=1), both of which the rules label SP (Figure~\ref{fig:rules}). nSLD removal discarded 89\% of
+development rows. Separator-A's hold-out AUROC was 0.73--0.75. Table~\ref{tab:main} gives hold-out
+results; all numbers come from \texttt{results/main.json}.
+
+\begin{table}[h]\centering\small
+\caption{Hold-out (NHANES 2013--2014): 2{,}526 NP/SP and 1{,}005 MP people.}\label{tab:main}
+\begin{tabular}{lrrrr}\toprule
+Configuration & Labels (NP/SP) & Coverage & Accuracy (95\% CI) & MP leak\\\midrule
+Paper settings & 158 (14/144) & 0.063 & 0.108 (0.068--0.166) & 0.063\\
+\quad no nSLD removal & 19 (0/19) & 0.008 & 0.211 (0.085--0.433) & 0.014\\
+\quad nSLD minority variant & 390 (0/390) & 0.154 & 0.082 (0.059--0.114) & 0.141\\
+\quad no rules, no gate & 290 (287/3) & 0.115 & 0.931 (0.896--0.955) & 0.121\\
+Re-derived, zero-error target & 9 (9/0) & 0.004 & 1.000 (0.701--1.000) & 0.002\\
+Re-derived, 5\% / 10\% targets & 272 (272/0) & 0.108 & 0.971 (0.943--0.985) & 0.041\\
+Single model, 5\% target & 491 (491/0) & 0.194 & 0.974 (0.955--0.984) & 0.093\\
+\quad no consistency gate & 216 (72/144) & 0.086 & 0.319 (0.261--0.384) & 0.087\\
+Paper settings, label-aware evaluation$^*$ & 5 (4/1) & 0.025 & 1.000 (0.566--1.000) & 0.076\\\bottomrule
+\end{tabular}\\[2pt]\footnotesize $^*$Evaluation set filtered with the reference labels: 371 people (201 NP/SP, 170 MP) are the denominators for this row.
+\end{table}
+
+With paper settings, SP precision was 0.028, below the 0.106 SP share among hold-out NP/SP people.
+Filtering the evaluation set with the reference labels, as in the original protocol, made the same model
+appear perfect (5 of 5). Our label-free gate is not the cause of the low accuracy: without it, accuracy was 0.319 and SP precision unchanged at 0.028. Over 20 repeated splits, paper settings averaged 0.133 accuracy (range
+0.052--0.337) and the single-model baseline 0.972 (range 0.964--0.978) at mean coverage 0.257. Ranking by
+predicted SP probability enriched SP from 7.6\% of all hold-out people (MP included) to 29\% among the top 100. The single-model baseline matched the re-derived two-stage pipeline (491 labels at 0.974 vs 272 at 0.971), so in NHANES the second stage added no benefit.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.48\linewidth]{../figures/risk_coverage_holdout.png}\hfill
+\includegraphics[width=0.48\linewidth]{../figures/rule_patterns.png}
+\caption{Left: risk--coverage of the single model on the hold-out with the operating points of four
+configurations. Right: reference category by (q1, q3) answer pattern with the rule label (all three cycles, hold-out included).}\label{fig:rules}
+\end{figure}
+
+\section{Discussion and limitations}
+The abstaining framework transfers in one direction: with training-only thresholds, confident NP labels
+were about 97\% correct. The published rules, fixed thresholds and SP labelling did not transfer to
+NHANES. This does not show the original analysis is wrong: population, language, reference standard
+and prevalence differ, and the result agrees with the authors' advice to re-derive the pipeline for each
+cohort. Limitations: survey weights were not used; the reference is a probing-depth proxy, not CPITN
+index-tooth scoring or attachment loss~\cite{tonetti2018}; SP prevalence fell between 2009--2012 and
+2013--2014 (SP share among NP/SP 0.22 and 0.21 vs 0.106; the share of people with any pocket of 4\,mm or more also fell, so a change in examination practice cannot be excluded); repeats vary only the development split; the
+5\%-target configuration changes several settings at once and was not pre-registered.
+
+\section*{Availability}
+Code (MIT), results and figures: \url{https://github.com/Decadentry/selectperio}; archived on Zenodo
+(software DOI on the repository page). NHANES files are downloaded by script and not redistributed.
+Not a medical device; research and education use only. The original authors were not involved and do
+not endorse this work.
+
+\begin{thebibliography}{9}\small
+\bibitem{stamatelou2026} Stamatelou E, Nijland N, Su N, Loos BG, Angelakis A. A selective machine learning algorithm for severe periodontitis labeling from questionnaire data. \emph{Sci Rep}. 2026;16:13422. doi:\href{https://doi.org/10.1038/s41598-026-43934-6}{10.1038/s41598-026-43934-6}
+\bibitem{eke2013} Eke PI, Dye BA, Wei L, et al. Self-reported measures for surveillance of periodontitis. \emph{J Dent Res}. 2013;92(11):1041--1047. doi:\href{https://doi.org/10.1177/0022034513505621}{10.1177/0022034513505621}
+\bibitem{nijland2024} Nijland N, Su N, Gerdes VEA, Loos BG. Attempts to modify periodontal screening models based on a self-reported oral health questionnaire in the medical care setting. \emph{J Clin Periodontol}. 2025;52:387--398. doi:\href{https://doi.org/10.1111/jcpe.14069}{10.1111/jcpe.14069}
+\bibitem{ainamo1982} Ainamo J, Barmes D, Beagrie G, Cutress T, Martin J, Sardo-Infirri J. Development of the World Health Organization (WHO) Community Periodontal Index of Treatment Needs (CPITN). \emph{Int Dent J}. 1982;32(3):281--291.
+\bibitem{chow1970} Chow CK. On optimum recognition error and reject tradeoff. \emph{IEEE Trans Inf Theory}. 1970;16(1):41--46. doi:\href{https://doi.org/10.1109/TIT.1970.1054406}{10.1109/TIT.1970.1054406}
+\bibitem{catboost} Prokhorenkova L, Gusev G, Vorobev A, Dorogush AV, Gulin A. CatBoost: unbiased boosting with categorical features. In: \emph{Advances in Neural Information Processing Systems 31}; 2018.
+\bibitem{tripodai} Collins GS, Moons KGM, Dhiman P, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. \emph{BMJ}. 2024;385:e078378. doi:\href{https://doi.org/10.1136/bmj-2023-078378}{10.1136/bmj-2023-078378}
+\bibitem{tonetti2018} Tonetti MS, Greenwell H, Kornman KS. Staging and grading of periodontitis: framework and proposal of a new classification and case definition. \emph{J Periodontol}. 2018;89(Suppl 1):S159--S172. doi:\href{https://doi.org/10.1002/JPER.18-0006}{10.1002/JPER.18-0006}
+\bibitem{nhanes} Centers for Disease Control and Prevention, National Center for Health Statistics. National Health and Nutrition Examination Survey data, 2009--2014. Hyattsville, MD. \url{https://www.cdc.gov/nchs/nhanes/}
+\end{thebibliography}
+\end{document}

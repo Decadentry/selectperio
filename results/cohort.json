@@ -1,0 +1,93 @@
+{
+  "source": "NHANES 2009-2010, 2011-2012, 2013-2014 (CDC/NCHS, public domain)",
+  "inclusion": "age >= 30, complete periodontal exam (OHDPDSTS = 1), all 8 SROH items, age, sex",
+  "reference": "CPITN-like proxy from deepest probing depth: <4 mm NP, 4-5 mm MP, >=6 mm SP",
+  "flow": [
+    {
+      "cycle": "2009-2010",
+      "periodontal_exam_complete": 4086,
+      "age_30_plus": 4086,
+      "with_probing_depth": 3743,
+      "complete_sroh": 3569
+    },
+    {
+      "cycle": "2011-2012",
+      "periodontal_exam_complete": 3685,
+      "age_30_plus": 3685,
+      "with_probing_depth": 3323,
+      "complete_sroh": 3236
+    },
+    {
+      "cycle": "2013-2014",
+      "periodontal_exam_complete": 3982,
+      "age_30_plus": 3982,
+      "with_probing_depth": 3617,
+      "complete_sroh": 3531
+    }
+  ],
+  "n_total": 10336,
+  "by_cycle": {
+    "2009-2010": {
+      "NP": 1822,
+      "MP": 1228,
+      "SP": 519
+    },
+    "2011-2012": {
+      "NP": 1658,
+      "MP": 1143,
+      "SP": 435
+    },
+    "2013-2014": {
+      "NP": 2257,
+      "MP": 1005,
+      "SP": 269
+    }
+  },
+  "rule_patterns_all_cycles": [
+    {
+      "q1": 0,
+      "q3": 0,
+      "n": 6786,
+      "NP": 4097,
+      "MP": 2066,
+      "SP": 623,
+      "rule_label": "NP",
+      "share_sp_among_np_sp": 0.1319915254237288
+    },
+    {
+      "q1": 0,
+      "q3": 1,
+      "n": 1616,
+      "NP": 881,
+      "MP": 542,
+      "SP": 193,
+      "rule_label": "SP",
+      "share_sp_among_np_sp": 0.17970204841713222
+    },
+    {
+      "q1": 1,
+      "q3": 0,
+      "n": 1069,
+      "NP": 411,
+      "MP": 428,
+      "SP": 230,
+      "rule_label": null,
+      "share_sp_among_np_sp": 0.358814352574103
+    },
+    {
+      "q1": 1,
+      "q3": 1,
+      "n": 865,
+      "NP": 348,
+      "MP": 340,
+      "SP": 177,
+      "rule_label": "SP",
+      "share_sp_among_np_sp": 0.33714285714285713
+    }
+  ],
+  "survey_weights_used": false,
+  "nsld_share_development": {
+    "all": 0.8924320352681852,
+    "minority": 0.4116091109478325
+  }
+}
