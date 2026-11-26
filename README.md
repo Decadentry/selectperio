@@ -145,7 +145,8 @@ hyperparameters are not reported in the paper; the Separator-A values (13 iterat
 - The authors' original data were not available, so the paper's own numbers could not be re-run.
 
 Reporting checklist: [`docs/TRIPOD_AI_checklist.md`](docs/TRIPOD_AI_checklist.md); model card:
-[`MODEL_CARD.md`](MODEL_CARD.md); technical note: [`docs/technical_note.pdf`](docs/technical_note.pdf).
+[`MODEL_CARD.md`](MODEL_CARD.md); technical note: [`docs/technical_note.pdf`](docs/technical_note.pdf)
+(Zenodo: [10.5281/zenodo.24569329](https://doi.org/10.5281/zenodo.24569329)).
 
 ## Related work
 
