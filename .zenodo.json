@@ -3,11 +3,36 @@
   "description": "Open, tested Python implementation of the two-stage selective (abstaining) labeller for severe vs no periodontitis from self-reported oral health questions described by Stamatelou et al. (Sci Rep 2026), with an external temporal check on public NHANES 2009-2014 data, ablations, training-only threshold derivation and a baseline. Research and education use only; not a medical device.",
   "upload_type": "software",
   "creators": [
-    {"name": "Boustani Hezarani, Hossein", "orcid": "0009-0007-8481-0498", "affiliation": "Decadentry"}
+    {
+      "name": "Boustani Hezarani, Hossein",
+      "orcid": "0009-0007-8481-0498",
+      "affiliation": "Decadentry"
+    }
   ],
-  "keywords": ["periodontitis", "self-reported oral health", "selective classification", "reject option", "label noise", "NHANES", "dental AI", "reproducibility"],
+  "keywords": [
+    "periodontitis",
+    "self-reported oral health",
+    "selective classification",
+    "reject option",
+    "label noise",
+    "NHANES",
+    "dental AI",
+    "reproducibility"
+  ],
   "license": "MIT",
   "related_identifiers": [
-    {"identifier": "10.1038/s41598-026-43934-6", "relation": "isDerivedFrom", "scheme": "doi", "resource_type": "publication-article"}
-  ]
+    {
+      "identifier": "10.1038/s41598-026-43934-6",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1186/s12014-026-09637-w",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "version": "1.0.1"
 }

@@ -4,9 +4,9 @@
 \usepackage{lmodern,microtype,graphicx,booktabs,hyperref,xcolor}
 \hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
 \setlength{\parskip}{3pt}
-\title{\textbf{selectperio}: an open implementation and external check\\of a selective questionnaire-based labeller\\for severe versus no periodontitis\\[4pt]\large Technical note, version 1.0.0}
+\title{\textbf{selectperio}: an open implementation and external check\\of a selective questionnaire-based labeller\\for severe versus no periodontitis\\[4pt]\large Technical note, version 1.0.1}
 \author{Hossein Boustani Hezarani\\\small Decadentry \quad ORCID \href{https://orcid.org/0009-0007-8481-0498}{0009-0007-8481-0498}}
-\date{26 November 2026}
+\date{26 November 2026; context added 7 December 2026}
 \begin{document}\sloppy
 \maketitle
 \begin{abstract}
@@ -108,7 +108,7 @@ The abstaining framework transfers in one direction: with training-only threshol
 were about 97\% correct. The published rules, fixed thresholds and SP labelling did not transfer to
 NHANES. This does not show the original analysis is wrong: population, language, reference standard
 and prevalence differ, and the result agrees with the authors' advice to re-derive the pipeline for each
-cohort. Limitations: survey weights were not used; the reference is a probing-depth proxy, not CPITN
+cohort. \textbf{Context (added in version 1.0.1).} The authors have since explained (written communication, December 2026) that the (q1, q3) rule was designed for labelling severe versus no periodontitis in cohorts without clinical periodontal examination, i.e.\ without gold-standard periodontitis labels, as in their subsequent study~\cite{stamatelou2026b}. The NHANES result is therefore a check of the rule outside that intended use, in a population where a clinical reference exists, and not a failure of the method in the setting it was built for. Limitations: survey weights were not used; the reference is a probing-depth proxy, not CPITN
 index-tooth scoring or attachment loss~\cite{tonetti2018}; SP prevalence fell between 2009--2012 and
 2013--2014 (SP share among NP/SP 0.22 and 0.21 vs 0.106; the share of people with any pocket of 4\,mm or more also fell, so a change in examination practice cannot be excluded); repeats vary only the development split; the
 5\%-target configuration changes several settings at once and was not pre-registered.
@@ -119,8 +119,9 @@ Code (MIT), results and figures: \url{https://github.com/Decadentry/selectperio}
 Not a medical device; research and education use only. The original authors were not involved and do
 not endorse this work.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{10}\small
 \bibitem{stamatelou2026} Stamatelou E, Nijland N, Su N, Loos BG, Angelakis A. A selective machine learning algorithm for severe periodontitis labeling from questionnaire data. \emph{Sci Rep}. 2026;16:13422. doi:\href{https://doi.org/10.1038/s41598-026-43934-6}{10.1038/s41598-026-43934-6}
+\bibitem{stamatelou2026b} Stamatelou E, Kosho MXF, Gallucci A, van der Kallen CJH, van Greevenbroek MMJ, In 't Veld SGJG, Schut MC, Brouwers MCGJ, Laine ML, Loos BG. REG1A as an oral biomarker for elevated blood levels of HbA1c: a machine learning approach in The Maastricht Study in a case control design. \emph{Clin Proteomics}. 2026. doi:\href{https://doi.org/10.1186/s12014-026-09637-w}{10.1186/s12014-026-09637-w}
 \bibitem{eke2013} Eke PI, Dye BA, Wei L, et al. Self-reported measures for surveillance of periodontitis. \emph{J Dent Res}. 2013;92(11):1041--1047. doi:\href{https://doi.org/10.1177/0022034513505621}{10.1177/0022034513505621}
 \bibitem{nijland2024} Nijland N, Su N, Gerdes VEA, Loos BG. Attempts to modify periodontal screening models based on a self-reported oral health questionnaire in the medical care setting. \emph{J Clin Periodontol}. 2025;52:387--398. doi:\href{https://doi.org/10.1111/jcpe.14069}{10.1111/jcpe.14069}
 \bibitem{ainamo1982} Ainamo J, Barmes D, Beagrie G, Cutress T, Martin J, Sardo-Infirri J. Development of the World Health Organization (WHO) Community Periodontal Index of Treatment Needs (CPITN). \emph{Int Dent J}. 1982;32(3):281--291.

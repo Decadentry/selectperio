@@ -122,6 +122,14 @@ prevalence differ. They support the authors' own advice that rules and threshold
 for each population, and they show which parts transfer (the abstaining framework, NP labelling) and
 which do not (the rules, fixed thresholds, SP labelling from questionnaire answers alone).
 
+**Context from the authors (added in v1.0.1).** The authors have explained (Stamatelou and Loos,
+written communication, December 2026) that the q1/q3 rule was designed for one use case: labelling
+severe versus no periodontitis in cohorts that have no clinical periodontal examination (no gold-standard
+periodontitis labels), as in their subsequent study (Stamatelou et al., *Clin Proteomics* 2026,
+doi:[10.1186/s12014-026-09637-w](https://doi.org/10.1186/s12014-026-09637-w)). The NHANES result above
+should therefore be read as a check of the rule outside that intended use, in a population where a
+clinical reference exists, and not as a failure of the method in the setting it was built for.
+
 ## Method details and choices
 
 See [`docs/SPEC.md`](docs/SPEC.md). Where the paper's text leaves a choice open, selectperio uses:
@@ -160,8 +168,8 @@ Please cite the original paper and this software (see [`CITATION.cff`](CITATION.
 
 - Stamatelou E, Nijland N, Su N, Loos BG, Angelakis A. A selective machine learning algorithm for severe
   periodontitis labeling from questionnaire data. *Sci Rep.* 2026;16:13422. doi:10.1038/s41598-026-43934-6
-- Boustani Hezarani H. selectperio (v1.0.0). Decadentry; 2026. doi:[10.5281/zenodo.24569302](https://doi.org/10.5281/zenodo.24569302)
-  (all versions: [10.5281/zenodo.24569301](https://doi.org/10.5281/zenodo.24569301))
+- Boustani Hezarani H. selectperio. Decadentry; 2026. doi:[10.5281/zenodo.24569301](https://doi.org/10.5281/zenodo.24569301)
+  (concept DOI, all versions; v1.0.0: [10.5281/zenodo.24569302](https://doi.org/10.5281/zenodo.24569302))
 
 NHANES data: Centers for Disease Control and Prevention, National Center for Health Statistics.
 National Health and Nutrition Examination Survey data, 2009-2014. Public domain.

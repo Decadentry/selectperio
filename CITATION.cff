@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it and the original paper below."
 title: "selectperio: open implementation and external check of a selective questionnaire-based severe periodontitis labeller"
-version: 1.0.0
-date-released: 2026-11-26
+version: 1.0.1
+date-released: 2026-12-07
 license: MIT
 doi: "10.5281/zenodo.24569301"
 identifiers:
